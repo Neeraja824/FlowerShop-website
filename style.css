@@ -10,17 +10,13 @@
 
 html {
     font-size: 15px;
+    scroll-behavior: smooth;
 }
 
 body {
     margin: 0;
-    padding: 40px;
     font-family: Arial, sans-serif;
     background-color: #f8c8dc;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    height: 100vh;
 }
 
 /* Section */
@@ -38,6 +34,7 @@ section {
     padding: 12px 20px;
     cursor: pointer;
     font-size: 25px;
+    transition: background-color 0.3s;
 }
 
 .btn:hover {
@@ -57,6 +54,11 @@ header {
     padding: 32px 90px;
     z-index: 1000;
     box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.1);
+    transition: top 0.3s;
+}
+
+header.nav-hide {
+    top: -100px;
 }
 
 header .logo {
@@ -75,14 +77,33 @@ header .bar a:hover {
     color: rgb(215, 83, 105);
 }
 
+header .icon {
+    display: flex;
+    align-items: center;
+}
+
 header .icon a {
     font-size: 2.5rem;
     color: #333;
     margin-left: 24px;
+    position: relative;
 }
 
 header .icon a:hover {
     color: rgb(215, 83, 105);
+}
+
+header .icon .cart-count {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background-color: rgb(215, 83, 105);
+    color: white;
+    font-size: 0.9rem;
+    padding: 2px 7px;
+    border-radius: 50%;
+    font-weight: bold;
+    display: none;
 }
 
 header #first,
@@ -95,7 +116,7 @@ header .fa-bars {
     display: flex;
     align-items: center;
     min-height: 100vh;
-    background-image: url('flower.jpg');
+    background-image: url('./flower.jpg');
     background-size: cover;
     background-position: center;
 }
@@ -255,9 +276,21 @@ header .fa-bars {
     padding: 0 2rem;
 }
 
-.products .box {
+/* .products .box {
     flex: 1 1 300px;
     max-width: 300px;
+    box-shadow: 0 .6rem 1.7rem rgba(0, 0, 0, 0.1);
+    border-radius: .9rem;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    transition: transform 0.3s;
+} */
+
+.products .box {
+    flex: 1 1 calc(33.33% - 1.5rem); 
+    max-width: calc(33.33% - 1.5rem);
     box-shadow: 0 .6rem 1.7rem rgba(0, 0, 0, 0.1);
     border-radius: .9rem;
     border: 1px solid rgba(0, 0, 0, 0.1);
@@ -384,7 +417,7 @@ header .fa-bars {
 }
 
 /* Contact Section */
-.contact {
+.Contact {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -395,20 +428,8 @@ header .fa-bars {
     box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
     overflow: hidden;
     max-width: 1200px;
-    margin: auto;
+    margin: 50px auto;
     padding: 2rem;
-    position: relative;
-    top: 30px;
-}
-
-.image {
-    flex: 1 1 300px;
-}
-
-.image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
 }
 
 .row {
@@ -426,11 +447,11 @@ header .fa-bars {
 .row h1 {
     margin-bottom: 0.5rem;
     font-size: 24px;
+    color: white;
 }
 
-.row input,
-.row textarea {
-    width: 50%;
+.row .box {
+    width: 100%;
     padding: 0.8rem;
     margin-bottom: 1rem;
     border: 1px solid #ccc;
@@ -447,8 +468,9 @@ header .fa-bars {
     border-radius: 8px;
     cursor: pointer;
     display: block;
-    width: auto;
+    width: 100%;
     margin-left: 0;
+    transition: background-color 0.3s;
 }
 
 .row button:hover {
@@ -457,12 +479,11 @@ header .fa-bars {
 
 /* Footer */
 .footer {
-    background-color:pink;
+    background-color: pink;
     color: #333;
     padding: 2rem 0;
     text-align: center;
-    position: relative;
-    top: 50px;
+    margin-top: 50px;
 }
 
 .box-container {
@@ -501,4 +522,40 @@ header .fa-bars {
 .credit span {
     color: #ff4d4d;
     font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 20px 30px;
+    }
+    header .bar {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+        clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+        transition: all 0.3s ease-in-out;
+    }
+    header #first:checked ~ .bar {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+    header .bar a {
+        display: block;
+        margin: 20px;
+        padding: 10px;
+        background: #eee;
+        border-radius: 5px;
+    }
+    header .fa-bars {
+        display: inline-block;
+    }
+    .Contact .row {
+        width: 90%;
+        margin: 0 auto;
+    }
+    .products .box .image .icons {
+        bottom: 0;
+    }
 }
